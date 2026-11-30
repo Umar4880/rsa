@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability (Private Disclosure)
+    url: https://github.com/Umar4880/rsa/security/advisories/new
+    about: Report SSRF, prompt-injection bypasses, or permission boundary flaws privately per SECURITY.md
+  - name: Setup & Installation Guide
+    url: https://github.com/Umar4880/rsa/blob/main/SETUP.md
+    about: Check prerequisites, uv installation, and workspace setup before opening an issue

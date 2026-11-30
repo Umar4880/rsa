@@ -1,5 +1,5 @@
 [project]
-name = "research-scholarship-agent"
+name = "research-scholarship-assistant"
 version = "0.1.0"
 description = "Deterministic research scholarship and graduate admissions agent workspace"
 readme = "README.md"

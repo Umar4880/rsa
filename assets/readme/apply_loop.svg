@@ -4,7 +4,7 @@
   <!-- ZONE A: TRUST BOUNDARY & WEB FIREWALL -->
   <rect x="24" y="24" width="552" height="312" rx="12" fill="#0D1E35" stroke="#2A9D8F" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="6 4"/>
   <text x="42" y="50" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#6EE7B7">
-    ZONE A // UNTRUSTED WEB FIREWALL &amp; READ-ONLY VAULT
+    ZONE A: UNTRUSTED WEB FIREWALL &amp; READ-ONLY VAULT
   </text>
 
   <!-- Untrusted Call Card -->
@@ -55,7 +55,7 @@
   <!-- ZONE B: ADVERSARIAL COMMITTEE CHAMBER & LAYOUT PRESS -->
   <rect x="626" y="24" width="550" height="312" rx="12" fill="#0D1E35" stroke="#F4D35E" stroke-opacity="0.65" stroke-width="1.4"/>
   <text x="644" y="50" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#FEF08A">
-    ZONE B // TWO-PASS COMMITTEE REVIEW &amp; LAYOUT PRESS
+    ZONE B: TWO-PASS COMMITTEE REVIEW &amp; LAYOUT PRESS
   </text>
 
   <!-- Pass 1 Drafter -->

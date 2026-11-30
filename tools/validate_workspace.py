@@ -76,6 +76,7 @@ def _check_semantic_invariants(schema_name: str, data: Any) -> list[str]:
                 gates.get("graduation_window"),
                 gates.get("minimum_gpa"),
                 gates.get("language_validity"),
+                gates.get("funding_coverage"),
             ]
             overall = gates.get("overall_gate")
             if "FAIL" in gate_vals and overall != "FAIL":

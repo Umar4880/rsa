@@ -504,7 +504,7 @@ wheels = [
 ]
 
 [[package]]
-name = "research-scholarship-agent"
+name = "research-scholarship-assistant"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
