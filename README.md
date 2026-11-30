@@ -1,37 +1,39 @@
+<h1 align="center">RSA: Research Scholarship Assistant</h1>
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="Research &amp; Scholarship Assistant (RSA) — Deterministic graduate, Erasmus Mundus, and funded PhD application framework." width="100%">
+  <strong>An AI-powered local framework and plugin to evaluate student profiles, discover global scholarships, and craft tailored SOPs, LOMs, LORs, and Europass CVs.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.11%2B-2A9D8F?style=flat" alt="Python 3.11+" height="20">
-  &nbsp;
+   
   <img src="https://img.shields.io/badge/runtime-uv_%2B_Typst_%2B_PyMuPDF-1B4965?style=flat" alt="uv + Typst + PyMuPDF" height="20">
-  &nbsp;
+   
+  <img src="https://img.shields.io/badge/platform-macOS|Windows|Linux-1B4965?style=flat" alt="Platform: macOS | Windows | Linux" height="20">
+   
   <img src="https://img.shields.io/badge/scoring-exact_Fraction-E9C46A?style=flat" alt="Exact Fraction Scoring" height="20">
-  &nbsp;
+   
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/firewall-robots_%2B_posting__guard-2A9D8F?style=flat" alt="Prompt-Injection Firewall" height="20"></a>
 </p>
 
+A deterministic research-scholarship and graduate-admissions workspace. Extract your transcripts, verify official calls through a prompt-injection firewall, score fit with binary gates and exact fractions, draft with a two-pass committee audit, and export layout-verified Typst PDFs and DOCX recommendation drafts.
+
 <p align="center">
-  A deterministic research-scholarship and graduate-admissions workspace.<br>
-  Extract your transcripts, verify official calls through a prompt-injection firewall,<br>
-  score fit with binary gates and exact fractions, draft with a two-pass committee audit,<br>
-  and export layout-verified Typst PDFs and DOCX recommendation drafts.
+  <img src="assets/readme/hero.svg" alt="Research & Scholarship Assistant (RSA) — Deterministic graduate, Erasmus Mundus, and funded PhD application framework." width="100%">
 </p>
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="#uploading-your-documents"><b>Documents</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="#commands"><b>Commands</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="#how-drafting-scoring--export-work"><b>Architecture</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="#customization"><b>Customization</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="SETUP.md"><b>Setup guide</b></a>
-  &nbsp;&nbsp;&nbsp;
+     
   <a href="SECURITY.md"><b>Security</b></a>
 </p>
 
@@ -143,10 +145,10 @@ workspace/documents/
 
 RSA's workspace is split into two clearly separated zones:
 
-| Zone | Path | Who Writes | Purpose |
-|---|---|---|---|
-| **Your uploads (read-only input)** | `workspace/documents/` | **You** | Raw CV, transcripts, diplomas, score reports, certificates |
-| **AI-generated state & drafts** | rest of `workspace/` | **RSA** | `student_profile.yaml`, `master_cv.md`, `shortlist.json`, `programs/<slug>/` |
+| Zone                                     | Path                     | Who Writes    | Purpose                                                                              |
+| ---------------------------------------- | ------------------------ | ------------- | ------------------------------------------------------------------------------------ |
+| **Your uploads (read-only input)** | `workspace/documents/` | **You** | Raw CV, transcripts, diplomas, score reports, certificates                           |
+| **AI-generated state & drafts**    | rest of `workspace/`   | **RSA** | `student_profile.yaml`, `master_cv.md`, `shortlist.json`, `programs/<slug>/` |
 
 ### How `/interview` decides what to ask
 
@@ -184,18 +186,18 @@ Use lowercase `snake_case` with no spaces, no special punctuation, and no non-AS
 <doc_type>_<level_or_subject>_<institution_or_board>_<year>.<ext>
 ```
 
-| Prefix | Subfolder | Documents it covers |
-|---|---|---|
-| `ielts_`, `toefl_`, `duolingo_`, `cambridge_` | `language/` | Language proficiency score reports |
-| `gre_`, `gmat_`, `sat_`, `score_` | `language/` | Standardised test score reports |
-| `sop_`, `lom_`, `ps_` | `letters/` | Your own existing SOP / LOM drafts (reference only) |
-| `lor_` | `letters/` | Existing open reference letters you already hold |
-| `cv_`, `resume_` | `cv/` | Existing CV or LinkedIn PDF export |
-| `transcript_`, `marksheet_`, `dmc_` | `diplomas/` | Semester or annual grade transcripts |
-| `diploma_`, `degree_`, `matric_`, `hssc_`, `ssc_` | `diplomas/` | School or university degree certificates |
-| `award_`, `honor_` | `awards/` | Scholarships, Dean's lists, university honours |
-| `certificate_` | `certificates/` | Course certificates, training, professional certs |
-| `project_`, `thesis_`, `preprint_` | `projects/` | Project reports, thesis abstracts, preprints |
+| Prefix                                                      | Subfolder         | Documents it covers                                 |
+| ----------------------------------------------------------- | ----------------- | --------------------------------------------------- |
+| `ielts_`, `toefl_`, `duolingo_`, `cambridge_`       | `language/`     | Language proficiency score reports                  |
+| `gre_`, `gmat_`, `sat_`, `score_`                   | `language/`     | Standardised test score reports                     |
+| `sop_`, `lom_`, `ps_`                                 | `letters/`      | Your own existing SOP / LOM drafts (reference only) |
+| `lor_`                                                    | `letters/`      | Existing open reference letters you already hold    |
+| `cv_`, `resume_`                                        | `cv/`           | Existing CV or LinkedIn PDF export                  |
+| `transcript_`, `marksheet_`, `dmc_`                   | `diplomas/`     | Semester or annual grade transcripts                |
+| `diploma_`, `degree_`, `matric_`, `hssc_`, `ssc_` | `diplomas/`     | School or university degree certificates            |
+| `award_`, `honor_`                                      | `awards/`       | Scholarships, Dean's lists, university honours      |
+| `certificate_`                                            | `certificates/` | Course certificates, training, professional certs   |
+| `project_`, `thesis_`, `preprint_`                    | `projects/`     | Project reports, thesis abstracts, preprints        |
 
 **Supported formats:** `.pdf` (must have a selectable text layer — run OCR on scanned image-only PDFs), `.docx`, `.txt`, `.md`
 
@@ -211,21 +213,21 @@ Use lowercase `snake_case` with no spaces, no special punctuation, and no non-AS
 
 Thirteen slash commands in `.claude/commands/` orchestrate the domain skills (`skills/`), static references (`knowledge/`), read-only subagents (`.claude/agents/`), and deterministic Python scripts (`tools/`):
 
-| Command                                 | Purpose                                                                                                          |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **`/interview`**                | Parses `workspace/documents/` via `extract_docs.py` and interviews for missing profile fields                |
-| **`/explore [scope]`**          | Discovers official Tier-1 calls, deduplicates via NFKD + SHA-1 (`scrape_state.py`), updates shortlist          |
+| Command                                 | Purpose                                                                                                                       |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **`/interview`**                | Parses `workspace/documents/` via `extract_docs.py` and interviews for missing profile fields                             |
+| **`/explore [scope]`**          | Discovers official Tier-1 calls, deduplicates via NFKD + SHA-1 (`scrape_state.py`), updates shortlist                       |
 | **`/deep-dive <program>`**      | Builds verified `overview.md` (official deadlines, extracted funding vs. live visa living-cost baseline) & `checklist.md` |
-| **`/evaluate [program]`**       | Runs global readiness audit (`global-profile-eval.md`) or 5 binary gates + exact `Fraction` fit        |
-| **`/supervisor <program>`**     | Verifies faculty/lab pages & recent papers; drafts 150–220 word tailored cold emails & follow-ups               |
-| **`/cv <program>`**             | Generates schema-validated `cv_data.json` (`europass` \| `academic_research` \| `tabular`) & `cv.md`   |
-| **`/draft <program>`**          | Two-pass Drafter + read-only `committee-reviewer` pass for SOP, LOM, and Study Plan                            |
-| **`/lor <program>`**            | Coordinates `recommenders.json` workload limits, multi-referee angle separation & `lor_brief.md`             |
-| **`/export <program>`**         | Compiles Typst/DOCX/custom-LaTeX outputs and enforces `verify_pdf.py` + `verify_layout.py`                   |
-| **`/tracker`**                  | Runs deadline sweep, 48-hour URL freshness check, and regenerates `shortlist.md` & `tracker.csv`             |
-| **`/mock-interview <program>`** | Generates 4-round committee/PI defense prep (`interview_prep.md`) & interactive drill                          |
-| **`/pivot [reason]`**           | Handles rejections, expired test scores, or missed deadlines (`pivot-plan.md` + fallback tracks)               |
-| **`/add-template`**             | Registers user `.typ`, `.tex`, or `.docx` overrides inside `workspace/custom_templates/`                 |
+| **`/evaluate [program]`**       | Runs global readiness audit (`global-profile-eval.md`) or 5 binary gates + exact `Fraction` fit                           |
+| **`/supervisor <program>`**     | Verifies faculty/lab pages & recent papers; drafts 150–220 word tailored cold emails & follow-ups                            |
+| **`/cv <program>`**             | Generates schema-validated `cv_data.json` (`europass` \| `academic_research` \| `tabular`) & `cv.md`                |
+| **`/draft <program>`**          | Two-pass Drafter + read-only `committee-reviewer` pass for SOP, LOM, and Study Plan                                         |
+| **`/lor <program>`**            | Coordinates `recommenders.json` workload limits, multi-referee angle separation & `lor_brief.md`                          |
+| **`/export <program>`**         | Compiles Typst/DOCX/custom-LaTeX outputs and enforces `verify_pdf.py` + `verify_layout.py`                                |
+| **`/tracker`**                  | Runs deadline sweep, 48-hour URL freshness check, and regenerates `shortlist.md` & `tracker.csv`                          |
+| **`/mock-interview <program>`** | Generates 4-round committee/PI defense prep (`interview_prep.md`) & interactive drill                                       |
+| **`/pivot [reason]`**           | Handles rejections, expired test scores, or missed deadlines (`pivot-plan.md` + fallback tracks)                            |
+| **`/add-template`**             | Registers user `.typ`, `.tex`, or `.docx` overrides inside `workspace/custom_templates/`                              |
 
 ---
 
@@ -308,5 +310,5 @@ research-scholarship-agent/
 
 <p align="center">
   <img src="assets/readme/emblem.svg" alt="RSA Compass Emblem" width="110" margin="10">
-  <sub><b>Research &amp; Scholarship Agent (RSA)</b> — Verified facts. Zero fabrication. Submission-ready.</sub>
+  <sub><b>Research & Scholarship Agent (RSA)</b> — Verified facts. Zero fabrication. Submission-ready.</sub>
 </p>
