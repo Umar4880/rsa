@@ -1,0 +1,20 @@
+{
+  "name": "research-scholarship-agent",
+  "version": "0.1.0",
+  "description": "Deterministic research scholarship, Erasmus Mundus, and funded PhD application assistant.",
+  "author": {
+    "name": "RSA Contributors"
+  },
+  "commands": [
+    ".claude/commands"
+  ],
+  "skills": [
+    "skills"
+  ],
+  "agents": [
+    ".claude/agents"
+  ],
+  "rules": [
+    "AGENTS.md"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsa.local/schemas/recommenders.schema.json",
+  "title": "Recommenders Ledger",
+  "description": "Global referee workload, evidentiary angle assignment, and upload deadline tracking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_updated",
+    "recommenders"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "last_updated": {
+      "type": "string",
+      "minLength": 10
+    },
+    "recommenders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recommender_id",
+          "full_name",
+          "institution",
+          "relationship_type",
+          "evidentiary_angle",
+          "assignments"
+        ],
+        "properties": {
+          "recommender_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "full_name": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "institution": { "type": "string", "minLength": 1 },
+          "department": { "type": "string" },
+          "email": { "type": "string" },
+          "relationship_type": {
+            "type": "string",
+            "enum": [
+              "thesis_advisor",
+              "course_professor",
+              "research_supervisor",
+              "industry_manager",
+              "mentor",
+              "other"
+            ]
+          },
+          "evidentiary_angle": { "type": "string", "minLength": 1 },
+          "known_since": { "type": "string" },
+          "max_load_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 5
+          },
+          "assignments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "program_slug",
+                "upload_deadline",
+                "angle_for_program",
+                "status"
+              ],
+              "properties": {
+                "program_slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "program_name": { "type": "string" },
+                "upload_deadline": {
+                  "type": ["string", "null"],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "submission_method": {
+                  "type": "string",
+                  "enum": ["portal_link", "email_upload", "student_upload", "sealed_post", "other"]
+                },
+                "angle_for_program": { "type": "string", "minLength": 1 },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "planned",
+                    "requested",
+                    "brag_sheet_sent",
+                    "draft_shared",
+                    "submitted",
+                    "confirmed",
+                    "declined"
+                  ]
+                },
+                "last_reminded_date": {
+                  "type": ["string", "null"],
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

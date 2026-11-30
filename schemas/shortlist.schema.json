@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rsa.local/schemas/shortlist.schema.json",
+  "title": "Scholarship Shortlist",
+  "description": "Deterministic system of record for tracked programs, hard eligibility gates, weighted scores, and dual deadlines.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_updated",
+    "programs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "last_updated": {
+      "type": "string",
+      "minLength": 10
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "program_key",
+          "program_slug",
+          "program_name",
+          "institution",
+          "country",
+          "degree_track",
+          "source_url",
+          "last_verified_date",
+          "deadlines",
+          "hard_gates",
+          "rubric_scores",
+          "application_status"
+        ],
+        "properties": {
+          "program_key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*_[a-f0-9]{8}$"
+          },
+          "program_slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "program_name": { "type": "string", "minLength": 1 },
+          "institution": { "type": "string", "minLength": 1 },
+          "country": { "type": "string", "minLength": 2 },
+          "degree_track": {
+            "type": "string",
+            "enum": ["taught_masters", "research_phd"]
+          },
+          "program_type": {
+            "type": "string",
+            "enum": [
+              "erasmus_mundus",
+              "national_scholarship",
+              "university_fellowship",
+              "funded_phd",
+              "research_grant",
+              "other"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https?://.+"
+          },
+          "last_verified_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "url_last_checked_at": {
+            "type": ["string", "null"]
+          },
+          "url_reachable": {
+            "type": "boolean"
+          },
+          "intake_cycle": { "type": "string" },
+          "deadlines": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scholarship_deadline", "self_funded_deadline"],
+            "properties": {
+              "scholarship_deadline": {
+                "type": ["string", "null"],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "self_funded_deadline": {
+                "type": ["string", "null"],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "rolling": { "type": "boolean" },
+              "notes": { "type": "string" }
+            }
+          },
+          "funding": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "coverage_type": {
+                "type": "string",
+                "enum": ["full_funding", "tuition_plus_partial", "tuition_only", "self_funded"]
+              },
+              "stipend_monthly": { "type": ["number", "null"], "minimum": 0 },
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "tuition_waived": { "type": ["boolean", "null"] },
+              "estimated_living_cost_monthly": { "type": ["number", "null"], "minimum": 0 },
+              "living_cost_source_url": {
+                "type": ["string", "null"],
+                "pattern": "^https?://.+"
+              },
+              "net_monthly_surplus": { "type": ["number", "null"] },
+              "net_sufficiency": {
+                "type": "string",
+                "enum": ["surplus", "sufficient", "tight", "deficit", "unknown"]
+              },
+              "travel_allowance": { "type": ["number", "null"], "minimum": 0 },
+              "coverage_summary": { "type": "string" },
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://.+"
+              },
+              "last_verified_date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          },
+          "hard_gates": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "citizenship_residency",
+              "graduation_window",
+              "minimum_gpa",
+              "language_validity",
+              "overall_gate"
+            ],
+            "properties": {
+              "citizenship_residency": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "graduation_window": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "minimum_gpa": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "language_validity": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "funding_coverage": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "overall_gate": { "type": "string", "enum": ["PASS", "FLAG", "FAIL"] },
+              "notes": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "rubric_scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["weighted_score"],
+            "properties": {
+              "academic_prerequisites": { "type": "number", "minimum": 0, "maximum": 100 },
+              "mobility_motivation": { "type": "number", "minimum": 0, "maximum": 100 },
+              "projects_experience": { "type": "number", "minimum": 0, "maximum": 100 },
+              "language_profile": { "type": "number", "minimum": 0, "maximum": 100 },
+              "pi_lab_alignment": { "type": "number", "minimum": 0, "maximum": 100 },
+              "publications_execution": { "type": "number", "minimum": 0, "maximum": 100 },
+              "academic_gpa": { "type": "number", "minimum": 0, "maximum": 100 },
+              "research_proposal": { "type": "number", "minimum": 0, "maximum": 100 },
+              "weighted_score": { "type": "number", "minimum": 0, "maximum": 100 },
+              "weighted_fraction": {
+                "type": "string",
+                "pattern": "^\\d+(?:/\\d+)?$"
+              }
+            }
+          },
+          "priority_tier": {
+            "type": "string",
+            "enum": [
+              "tier_1_reach",
+              "tier_2_target",
+              "tier_3_safety",
+              "disqualified",
+              "unranked"
+            ]
+          },
+          "application_status": {
+            "type": "string",
+            "enum": [
+              "discovered",
+              "shortlisted",
+              "in_progress",
+              "submitted",
+              "interview",
+              "accepted",
+              "rejected",
+              "withdrawn"
+            ]
+          },
+          "documents_ready_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "notes": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "degree_track": { "const": "taught_masters" } }
+            },
+            "then": {
+              "properties": {
+                "rubric_scores": {
+                  "required": [
+                    "academic_prerequisites",
+                    "mobility_motivation",
+                    "projects_experience",
+                    "language_profile",
+                    "weighted_score"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": { "degree_track": { "const": "research_phd" } }
+            },
+            "then": {
+              "properties": {
+                "rubric_scores": {
+                  "required": [
+                    "pi_lab_alignment",
+                    "publications_execution",
+                    "academic_gpa",
+                    "research_proposal",
+                    "weighted_score"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

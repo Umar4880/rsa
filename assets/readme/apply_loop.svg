@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="RSA Dual-Zone Verification Architecture: Trust Boundary Firewall on Left, Two-Pass Drafting and PyMuPDF Layout Audit on Right">
+  <rect width="1200" height="360" rx="16" fill="#0B1628" stroke="#24537D" stroke-width="1.4"/>
+
+  <!-- ZONE A: TRUST BOUNDARY & WEB FIREWALL -->
+  <rect x="24" y="24" width="552" height="312" rx="12" fill="#0D1E35" stroke="#2A9D8F" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="42" y="50" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#6EE7B7">
+    ZONE A // UNTRUSTED WEB FIREWALL &amp; READ-ONLY VAULT
+  </text>
+
+  <!-- Untrusted Call Card -->
+  <rect x="42" y="72" width="198" height="82" rx="9" fill="#1F1322" stroke="#FB7185" stroke-width="1.5"/>
+  <text x="56" y="96" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFE4E6">Official Program URL</text>
+  <text x="56" y="116" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#FDA4AF">Tier-1 Domain Check</text>
+  <text x="56" y="136" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">No curl / wget / blogs</text>
+
+  <!-- Explicit Vector Arrow -->
+  <line x1="242" y1="113" x2="274" y2="113" stroke="#34D399" stroke-width="2.2"/>
+  <polygon points="274,107 284,113 274,119" fill="#34D399"/>
+
+  <!-- 4-Gate Firewall Stack (Wider for generous padding) -->
+  <rect x="288" y="68" width="270" height="176" rx="10" fill="#0E2742" stroke="#34D399" stroke-width="1.6"/>
+  <text x="304" y="92" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#6EE7B7">4-LAYER SANITIZER</text>
+
+  <rect x="304" y="104" width="238" height="26" rx="5" fill="#143759"/>
+  <text x="314" y="121" font-family="ui-monospace, Consolas, monospace" font-size="10.8" fill="#E2E8F0">1. fetch_page (GET, SSRF, 10MB)</text>
+
+  <rect x="304" y="136" width="238" height="26" rx="5" fill="#143759"/>
+  <text x="314" y="153" font-family="ui-monospace, Consolas, monospace" font-size="10.8" fill="#E2E8F0">2. robots_check (RFC 9309/hop)</text>
+
+  <rect x="304" y="168" width="238" height="26" rx="5" fill="#143759"/>
+  <text x="314" y="185" font-family="ui-monospace, Consolas, monospace" font-size="10.8" fill="#E2E8F0">3. page_decode (blocks UTF-7)</text>
+
+  <rect x="304" y="200" width="238" height="26" rx="5" fill="#143759"/>
+  <text x="314" y="217" font-family="ui-monospace, Consolas, monospace" font-size="10.8" fill="#E2E8F0">4. posting_guard (strip CSS/tag)</text>
+
+  <!-- Immutable Student Documents Vault -->
+  <rect x="42" y="172" width="198" height="72" rx="9" fill="#0F2A44" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="56" y="196" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#BAE6FD">workspace/documents/</text>
+  <text x="56" y="216" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#7DD3FC">READ-ONLY LOCKED</text>
+  <text x="56" y="232" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">extract_docs.py -&gt; YAML/MD</text>
+
+  <!-- Deterministic Scoring Strip -->
+  <rect x="42" y="264" width="516" height="54" rx="8" fill="#10253D" stroke="#F4D35E" stroke-opacity="0.75" stroke-width="1.4"/>
+  <text x="58" y="287" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#FEF08A">
+    rank_state.py: 4 Binary Gates (FAIL = Veto) + Exact Fraction Score
+  </text>
+  <text x="58" y="306" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" fill="#CBD5E1">
+    shortlist.json &amp; recommenders.json -&gt; auto-renders shortlist.md &amp; tracker.csv
+  </text>
+
+  <!-- Bridge Arrow Between Zone A and Zone B -->
+  <line x1="578" y1="180" x2="610" y2="180" stroke="#F4D35E" stroke-width="2.5"/>
+  <polygon points="610,173 622,180 610,187" fill="#F4D35E"/>
+
+  <!-- ZONE B: ADVERSARIAL COMMITTEE CHAMBER & LAYOUT PRESS -->
+  <rect x="626" y="24" width="550" height="312" rx="12" fill="#0D1E35" stroke="#F4D35E" stroke-opacity="0.65" stroke-width="1.4"/>
+  <text x="644" y="50" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#FEF08A">
+    ZONE B // TWO-PASS COMMITTEE REVIEW &amp; LAYOUT PRESS
+  </text>
+
+  <!-- Pass 1 Drafter -->
+  <rect x="646" y="70" width="234" height="122" rx="10" fill="#102C49" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="662" y="96" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Pass 1: Grounded Drafter</text>
+  <text x="662" y="118" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#BAE6FD">cv_data.json (schema-checked)</text>
+  <text x="662" y="138" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#BAE6FD">sop.md / lom.md / study_plan.md</text>
+  <text x="662" y="158" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#BAE6FD">lor_brief.md (multi-referee)</text>
+  <text x="662" y="178" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">Never writes raw .typ or .tex</text>
+
+  <!-- Bidirectional Audit Arrows -->
+  <line x1="884" y1="112" x2="912" y2="112" stroke="#F4D35E" stroke-width="2.2"/>
+  <polygon points="912,106 922,112 912,118" fill="#F4D35E"/>
+  <g>
+    <line x1="922" y1="150" x2="894" y2="150" stroke="#34D399" stroke-width="2.2"/>
+    <polygon points="894,144 884,150 894,156" fill="#34D399"/>
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Pass 2 Committee Reviewer -->
+  <rect x="926" y="70" width="230" height="122" rx="10" fill="#1E1E32" stroke="#F4D35E" stroke-width="1.6"/>
+  <text x="942" y="96" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#FEF08A">Pass 2: Reviewer</text>
+  <text x="942" y="118" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#FDE68A">committee-reviewer (read-only)</text>
+  <text x="942" y="138" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#E2E8F0">· Cross-checks every claim</text>
+  <text x="942" y="158" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#E2E8F0">· Enforces word/page caps</text>
+  <text x="942" y="178" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#34D399">· Verdict: APPROVE / REVISE</text>
+
+  <!-- Vertical Arrow to Export Press -->
+  <line x1="763" y1="194" x2="763" y2="214" stroke="#34D399" stroke-width="2.2"/>
+  <polygon points="757,214 763,223 769,214" fill="#34D399"/>
+
+  <!-- Export & PyMuPDF Audit Press -->
+  <rect x="646" y="226" width="510" height="92" rx="10" fill="#0E2740" stroke="#34D399" stroke-width="1.6"/>
+  <text x="662" y="249" font-family="ui-monospace, Consolas, monospace" font-size="12.2" font-weight="700" fill="#6EE7B7">
+    export_docs.py -&gt; Typst / docxtpl / Custom .tex -&gt; final_exports/
+  </text>
+
+  <rect x="662" y="263" width="234" height="42" rx="6" fill="#143759"/>
+  <text x="674" y="281" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">verify_pdf.py</text>
+  <text x="674" y="297" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">Page cap · Selectable text · ASCII -</text>
+
+  <rect x="910" y="263" width="230" height="42" rx="6" fill="#143759"/>
+  <text x="922" y="281" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">verify_layout.py (PyMuPDF)</text>
+  <text x="922" y="297" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">&lt;100pt holes · 0 orphans · 0 clipping</text>
+</svg>

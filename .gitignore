@@ -1,0 +1,35 @@
+# Student workspace & sensitive documents (ignore everything by default)
+workspace/**
+
+# Keep folder structure intact via READMEs and .gitkeep placeholders
+!workspace/
+!workspace/**/
+!workspace/README.md
+!workspace/documents/README.md
+!workspace/**/.gitkeep
+
+# Python virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build & LaTeX / export artifacts
+dist/
+build/
+*.egg-info/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

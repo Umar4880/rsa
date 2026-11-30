@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="RSA Astrolabe &amp; Codex Emblem">
+  <circle cx="120" cy="120" r="106" fill="#0B1628" stroke="#2A9D8F" stroke-width="3.5"/>
+  <g>
+    <circle cx="120" cy="120" r="90" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 120 120" to="360 120 120" dur="40s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="120" cy="120" r="72" fill="none" stroke="#F4D35E" stroke-opacity="0.45" stroke-width="1.3"/>
+
+  <!-- Open Codex & Nib -->
+  <path d="M 80 132 Q 100 121 120 130 Q 140 121 160 132 L 155 96 Q 137 88 120 96 Q 103 88 85 96 Z" fill="#133156" stroke="#F4D35E" stroke-width="2.2"/>
+  <line x1="120" y1="96" x2="120" y2="130" stroke="#F4D35E" stroke-width="1.6"/>
+  <polygon points="120,66 131,90 120,97 109,90" fill="#F4D35E"/>
+  <circle cx="120" cy="84" r="2.6" fill="#0B1628"/>
+
+  <!-- Constellation Accent Stars -->
+  <circle cx="62" cy="84" r="3.2" fill="#38BDF8"/>
+  <circle cx="178" cy="84" r="3.2" fill="#52D1B8"/>
+  <circle cx="66" cy="158" r="2.8" fill="#F4D35E"/>
+  <circle cx="174" cy="158" r="2.8" fill="#38BDF8"/>
+
+  <text x="120" y="178" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="3" fill="#E2E8F0">RSA</text>
+</svg>

@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Edit(workspace/**)",
+      "Write(workspace/**)",
+      "Bash(uv run python tools/*)",
+      "Bash(uv run pytest*)",
+      "Bash(uv sync*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Edit(tools/**)",
+      "Write(tools/**)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(skills/**)",
+      "Write(skills/**)",
+      "Edit(schemas/**)",
+      "Write(schemas/**)",
+      "Edit(AGENTS.md)",
+      "Write(AGENTS.md)",
+      "Edit(pyproject.toml)",
+      "Write(pyproject.toml)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Bash(rm -rf *)",
+      "Bash(del /s *)",
+      "Bash(Remove-Item -Recurse -Force *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(Invoke-WebRequest *)",
+      "Bash(Invoke-RestMethod *)",
+      "Bash(scp *)",
+      "Bash(ssh *)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(pip install *)",
+      "Edit(workspace/documents/**)",
+      "Write(workspace/documents/**)",
+      "Edit(workspace/shortlist.md)",
+      "Write(workspace/shortlist.md)",
+      "Edit(workspace/tracker.csv)",
+      "Write(workspace/tracker.csv)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  }
+}

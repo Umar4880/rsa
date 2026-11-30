@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="RSA Dual-Track Metro Pipeline: Taught Masters (EMJM) and Research PhD branches converging to Export and Tracker">
+  <defs>
+    <path id="mastersPath" d="M 78 170 L 336 170 C 396 170, 412 92, 472 92 L 785 92 C 845 92, 860 170, 920 170 L 1118 170"/>
+    <path id="phdPath" d="M 78 170 L 336 170 C 396 170, 412 248, 472 248 L 785 248 C 845 248, 860 170, 920 170 L 1118 170"/>
+    <path id="pivotSpur" d="M 336 170 C 385 306, 865 306, 920 170"/>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="#0B1628" stroke="#24537D" stroke-width="1.4"/>
+
+  <!-- Header Strip -->
+  <text x="34" y="36" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.1" fill="#94A3B8">
+    DUAL-TRACK METRO WORKFLOW // TAUGHT MASTERS (EMJM) vs. RESEARCH PHD
+  </text>
+
+  <!-- Track Legend -->
+  <g transform="translate(770, 22)" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">
+    <line x1="0" y1="8" x2="24" y2="8" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+    <text x="32" y="12" fill="#BAE6FD">taught_masters (35/30/20/15)</text>
+    <line x1="215" y1="8" x2="239" y2="8" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
+    <text x="247" y="12" fill="#FEF08A">research_phd (40/30/20/10)</text>
+  </g>
+
+  <!-- Pivot Spur -->
+  <use href="#pivotSpur" fill="none" stroke="#FB7185" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="546" y="274" width="166" height="24" rx="12" fill="#1F1224" stroke="#FB7185" stroke-opacity="0.75" stroke-width="1.2"/>
+  <text x="629" y="290" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#FDA4AF">/pivot fallback track</text>
+
+  <!-- Main Metro Rails -->
+  <use href="#mastersPath" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+  <use href="#mastersPath" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <use href="#phdPath" fill="none" stroke="#F4D35E" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round"/>
+  <use href="#phdPath" fill="none" stroke="#F4D35E" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Animated Signal Pulses -->
+  <circle r="5.5" fill="#38BDF8">
+    <animateMotion dur="5.5s" repeatCount="indefinite">
+      <mpath href="#mastersPath"/>
+    </animateMotion>
+  </circle>
+  <circle r="5.5" fill="#F4D35E">
+    <animateMotion dur="5.5s" begin="1.4s" repeatCount="indefinite">
+      <mpath href="#phdPath"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Shared Entry Stations (Spaced Generously) -->
+  <g transform="translate(78, 170)">
+    <circle r="22" fill="#0F2640" stroke="#34D399" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">01</text>
+    <text x="0" y="-34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6EE7B7">/interview</text>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">documents/ -&gt; YAML</text>
+  </g>
+
+  <g transform="translate(202, 170)">
+    <circle r="22" fill="#0F2640" stroke="#34D399" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">02</text>
+    <text x="0" y="-34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6EE7B7">/explore</text>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">Tier-1 Calls</text>
+  </g>
+
+  <g transform="translate(336, 170)">
+    <circle r="24" fill="#0F2640" stroke="#F8FAFC" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">03</text>
+    <text x="0" y="-50" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#F8FAFC">/deep-dive</text>
+    <text x="0" y="-34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#BAE6FD">+ /evaluate</text>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">4 Gates + Dual Deadlines</text>
+  </g>
+
+  <!-- Upper Branch: Taught Masters / EMJM -->
+  <g transform="translate(532, 92)">
+    <rect x="-80" y="-22" width="160" height="44" rx="10" fill="#0E2744" stroke="#38BDF8" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#BAE6FD">/cv (europass)</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">or tabular DACH JSON</text>
+  </g>
+
+  <g transform="translate(730, 92)">
+    <rect x="-88" y="-22" width="176" height="44" rx="10" fill="#0E2744" stroke="#38BDF8" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#BAE6FD">/draft (LOM+Plan)</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#94A3B8">Mobility + 2-Pass Audit</text>
+  </g>
+
+  <!-- Lower Branch: Research PhD -->
+  <g transform="translate(514, 248)">
+    <rect x="-66" y="-22" width="132" height="44" rx="10" fill="#1B2334" stroke="#F4D35E" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FEF08A">/supervisor</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">Verified PIs &amp; Emails</text>
+  </g>
+
+  <g transform="translate(664, 248)">
+    <rect x="-64" y="-22" width="128" height="44" rx="10" fill="#1B2334" stroke="#F4D35E" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FEF08A">/cv (research)</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">Publications-first</text>
+  </g>
+
+  <g transform="translate(804, 248)">
+    <rect x="-58" y="-22" width="116" height="44" rx="10" fill="#1B2334" stroke="#F4D35E" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FEF08A">/draft (SOP)</text>
+    <text x="0" y="14" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">PI-aligned pitch</text>
+  </g>
+
+  <!-- Converged Finale Stations -->
+  <g transform="translate(932, 170)">
+    <circle r="22" fill="#0F2640" stroke="#F4D35E" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">04</text>
+    <text x="0" y="-34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#FEF08A">/lor &amp; /export</text>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">Typst + DOCX + Audits</text>
+  </g>
+
+  <g transform="translate(1108, 170)">
+    <circle r="22" fill="#0F2640" stroke="#34D399" stroke-width="3"/>
+    <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">05</text>
+    <text x="0" y="-34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6EE7B7">/tracker &amp; /mock</text>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11" fill="#CBD5E1">48h Sweep + Defense</text>
+  </g>
+</svg>
