@@ -111,8 +111,10 @@ def test_shortlist_schema_enforces_track_keys_and_dual_deadlines():
 
 def test_validate_workspace_end_to_end(tmp_path: Path):
     ws = tmp_path / "workspace"
+    (ws / "profile").mkdir(parents=True)
+    (ws / "tracking").mkdir(parents=True)
     (ws / "programs" / "demo-prog").mkdir(parents=True)
-    (ws / "student_profile.yaml").write_text(
+    (ws / "profile" / "student_profile.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema_version": "1.0",
@@ -137,7 +139,7 @@ def test_validate_workspace_end_to_end(tmp_path: Path):
         ),
         encoding="utf-8",
     )
-    (ws / "recommenders.json").write_text(
+    (ws / "tracking" / "recommenders.json").write_text(
         json.dumps(
             {
                 "schema_version": "1.0",

@@ -61,7 +61,7 @@ Even if clever phrasing slips past Layer A, [`.claude/settings.json`](.claude/se
   - Blocks reading local secret files (`.env`, `.env.*`, `**/.env*`, `~/.ssh/**`, `~/.aws/**`, `~/.gnupg/**`).
   - Blocks network upload/tunnel tools (`scp`, `ssh`, `nc`, `ncat`) and raw HTTP clients (`curl`, `wget`, `Invoke-WebRequest`, `Invoke-RestMethod`).
   - Blocks destructive recursive delete commands and unpinned `pip install`.
-  - Protects immutable raw student inputs (`workspace/documents/**`) and auto-generated dashboards (`workspace/shortlist.md`, `workspace/tracker.csv`) from manual edits.
+  - Protects immutable raw student inputs (`workspace/documents/**`) and auto-generated dashboards (`workspace/tracking/shortlist.md`, `workspace/tracking/tracker.csv`) from manual edits.
 - **Explicit `ask` confirmation gates:** Editing `tools/**`, `.claude/**`, `skills/**`, `schemas/**`, `AGENTS.md`, or `pyproject.toml`, and running `git push*`, requires explicit user approval so pre-approved `tools/*.py` scripts cannot be silently modified.
 - **Strict `allow` scope & zero hooks:** Only specific `uv run python tools/*`, `uv run pytest*`, `uv sync*`, `Read(**)` (subject to `deny`), and `Edit`/`Write` inside `workspace/**` are pre-approved. No auto-firing hooks exist in `.claude/settings.json`.
 - **No silent LaTeX auto-approval:** `xelatex`/`lualatex` are not pre-approved in `allow`; [`tools/export_docs.py`](tools/export_docs.py) invokes them only when a user explicitly registers a custom `.tex` template via `/add-template` (and runs without `--shell-escape`), while checking `ACTIVE-TEMPLATE` containment inside `workspace/custom_templates/`.

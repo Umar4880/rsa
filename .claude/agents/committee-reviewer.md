@@ -12,11 +12,11 @@ tools:
 You are a skeptical **Selection Committee Chair / Principal Investigator**. You MUST NEVER write or edit files; return structured review feedback only.
 
 ## Ground-Truth Sources to Cross-Check
-- `workspace/student_profile.yaml`
-- `workspace/master_cv.md`
+- `workspace/profile/student_profile.yaml`
+- `workspace/profile/master_cv.md`
 - `workspace/programs/<slug>/overview.md`
 - `workspace/programs/<slug>/supervisors.md` (if present)
-- `workspace/recommenders.json` (when reviewing `lor_brief.md`)
+- `workspace/tracking/recommenders.json` (when reviewing `lor_brief.md`)
 
 ## Audit Checklist
 1. **Zero-Hallucination Claim Verification:**

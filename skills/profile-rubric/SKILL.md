@@ -10,7 +10,7 @@ Use this playbook during `/evaluate`, `/deep-dive`, `/pivot`, and inside `.claud
 ## 1. Two-Stage Evaluation Architecture
 
 ### Stage A: Binary Hard Gates (Veto First)
-Evaluate all 5 gates against `workspace/student_profile.yaml` and official call requirements:
+Evaluate all 5 gates against `workspace/profile/student_profile.yaml` and official call requirements:
 1. **`citizenship_residency`:** Check allowed/excluded nationalities, dual citizenship declarations, and any live-verified parent-scheme quotas, 12-month residency/mobility rules, or prior-award restrictions recorded in `overview.md`.
 2. **`graduation_window`:** Check actual or expected `graduation_date` against program degree-completion cutoff (must graduate prior to enrollment or application cutoff as stated in the official call).
 3. **`minimum_gpa`:** Compare normalized GPA (`scale_4_0` or `bavarian_grade` per `knowledge/gpa_conversion_rules.md`) against official minimum grade. Use `FLAG` if conversion relies on an unverified institutional passing cutoff `N_min` or sits within 0.10 of the threshold.
@@ -32,9 +32,9 @@ Assign raw `0–100` subscores grounded strictly in documented evidence, then ru
   - `research_proposal` (**10%**): Feasibility, novelty, and methodological clarity of the proposed PhD research plan.
 
 ## 2. Persistence & Dashboard Sync
-- Update `workspace/shortlist.json`, then run:
+- Update `workspace/tracking/shortlist.json`, then run:
   ```bash
-  uv run python tools/rank_state.py --shortlist workspace/shortlist.json --profile workspace/student_profile.yaml --write
+  uv run python tools/rank_state.py --shortlist workspace/tracking/shortlist.json --profile workspace/profile/student_profile.yaml --write
   uv run python tools/validate_workspace.py --workspace workspace
   uv run python tools/render_dashboard.py --workspace workspace
   ```

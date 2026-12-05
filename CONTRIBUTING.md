@@ -11,7 +11,7 @@ Thank you for helping improve **RSA**. This guide explains what belongs in the u
 | Bug fixes and hardening in `tools/` | Personal `student_profile.yaml`, `master_cv.md`, `shortlist.json` |
 | JSON Schema improvements in `schemas/` | Raw transcripts, passports, score reports in `workspace/documents/` |
 | Built-in Typst/DOCX layouts in `templates/` | Personal/proprietary `.tex`/`.typ` overrides in `workspace/custom_templates/` |
-| GPA conversion formulas & source-trust policy in `knowledge/` | Institution cache files in `workspace/institution_research/` |
+| GPA conversion formulas & source-trust policy in `knowledge/` | Institution cache files in `workspace/tracking/institution_research/` |
 | Domain playbooks (`skills/`) & workflows (`.claude/`) | Program drafts & exported PDFs under `workspace/programs/` |
 | Regression tests in `tests/` | Synthetic personal test fixtures (use anonymized data only in `tests/`) |
 

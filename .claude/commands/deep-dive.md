@@ -18,7 +18,7 @@ Follow `skills/scholarship-search/SKILL.md` and `templates/markdown/`.
    - Populate `workspace/programs/<program-slug>/overview.md` following `templates/markdown/program_overview.md` (must include `source_url`, `last_verified_date`, `degree_track`, both `scholarship_deadline` and `self_funded_deadline`, extracted stipend vs. live official visa living-cost baseline, eligibility rules, required documents, and mobility tracks).
    - Populate `workspace/programs/<program-slug>/checklist.md` following `templates/markdown/checklist.md` using states `missing | in_progress | attested | ready`.
 3. **Update State & Validate:**
-   - Upsert the program entry in `workspace/shortlist.json` and update `workspace/seen_programs.json` status to `shortlisted`.
-   - Cache reusable consortium/department facts in `workspace/institution_research/<slug>.json`.
+   - Upsert the program entry in `workspace/tracking/shortlist.json` and update `workspace/tracking/seen_programs.json` status to `shortlisted`.
+   - Cache reusable consortium/department facts in `workspace/tracking/institution_research/<slug>.json`.
    - Run `tools/validate_workspace.py` and `tools/render_dashboard.py`.
    - Recommend `/evaluate <program-slug>` next.

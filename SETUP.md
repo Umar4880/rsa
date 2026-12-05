@@ -96,15 +96,15 @@ See [`workspace/documents/README.md`](workspace/documents/README.md) for the ful
 
 1. **Build Your Ground-Truth Profile:**
    Run `/interview` (or extract text directly first with `uv run python tools/extract_docs.py --input workspace/documents`).
-   RSA scans `workspace/documents/` and all its subfolders (`language/`, `letters/`, `cv/`, `diplomas/`, `awards/`, `certificates/`, `projects/`), creates `workspace/student_profile.yaml` and `workspace/master_cv.md`, validates against [`schemas/student_profile.schema.json`](schemas/student_profile.schema.json), and computes normalized GPA/ECTS equivalents per [`knowledge/gpa_conversion_rules.md`](knowledge/gpa_conversion_rules.md).
+   RSA scans `workspace/documents/` and all its subfolders (`language/`, `letters/`, `cv/`, `diplomas/`, `awards/`, `certificates/`, `projects/`), creates `workspace/profile/student_profile.yaml` and `workspace/profile/master_cv.md`, validates against [`schemas/student_profile.schema.json`](schemas/student_profile.schema.json), and computes normalized GPA/ECTS equivalents per [`knowledge/gpa_conversion_rules.md`](knowledge/gpa_conversion_rules.md).
 2. **Audit Global Readiness:**
-   Run `/evaluate` to generate `workspace/evaluations/global-profile-eval.md` and catch language-score expiry issues (2-year IELTS/TOEFL rule) early.
+   Run `/evaluate` to generate `workspace/profile/global-profile-eval.md` and catch language-score expiry issues (2-year IELTS/TOEFL rule) early.
 3. **Discover & Verify Official Calls:**
    Run `/explore Erasmus Mundus` (or `/explore funded PhD machine learning Europe`), followed by `/deep-dive <program-slug>` on top matches.
 4. **Score, Draft & Export:**
    Run `/evaluate <program-slug>`, `/supervisor <program-slug>` (for research tracks), `/cv <program-slug>`, `/draft <program-slug>`, `/lor <program-slug>`, and `/export <program-slug>`.
 5. **Track Deadlines:**
-   Run `/tracker` to refresh `workspace/shortlist.md` and `workspace/tracker.csv`.
+   Run `/tracker` to refresh `workspace/tracking/shortlist.md` and `workspace/tracking/tracker.csv`.
 
 ---
 

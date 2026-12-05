@@ -112,6 +112,9 @@ def resolve_template(
     return builtin, False
 
 
+_IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+
+
 def _compile_typst(template_path: Path, data: dict[str, Any], out_pdf: Path) -> None:
     """Compile a Typst template against JSON data inside an isolated temp root."""
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
@@ -120,8 +123,25 @@ def _compile_typst(template_path: Path, data: dict[str, Any], out_pdf: Path) -> 
         # Copy template dir assets if any exist alongside template, plus main template
         tpl_copy = tmp_dir / template_path.name
         shutil.copy2(template_path, tpl_copy)
+
+        compiled_data = json.loads(json.dumps(data))
+        personal = compiled_data.get("personal")
+        if isinstance(personal, dict) and personal.get("photo_path"):
+            raw_photo = Path(str(personal["photo_path"]))
+            photo_src = raw_photo if raw_photo.is_absolute() else (ROOT_DIR / raw_photo)
+            photo_src = photo_src.resolve()
+            if not photo_src.exists():
+                raise FileNotFoundError(f"CV photo_path not found: {personal['photo_path']}")
+            if photo_src.suffix.lower() not in _IMAGE_EXTENSIONS:
+                raise ValueError(
+                    f"Unsupported CV photo format '{photo_src.suffix}'; use .png, .jpg, .jpeg, or .webp"
+                )
+            photo_name = f"profile_photo{photo_src.suffix.lower()}"
+            shutil.copy2(photo_src, tmp_dir / photo_name)
+            personal["photo_file"] = photo_name
+
         data_file = tmp_dir / "data.json"
-        data_file.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        data_file.write_text(json.dumps(compiled_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
         typst.compile(
             str(tpl_copy),
@@ -462,13 +482,13 @@ def export_program_docs(
         raise FileNotFoundError(f"Program directory not found: {program_dir}")
 
     applicant_name = ""
-    profile_path = ws / "student_profile.yaml"
+    profile_path = ws / "profile" / "student_profile.yaml"
     if profile_path.exists():
         profile = yaml.safe_load(profile_path.read_text(encoding="utf-8")) or {}
         applicant_name = profile.get("personal", {}).get("full_name", "")
 
     program_name = program_slug
-    shortlist_path = ws / "shortlist.json"
+    shortlist_path = ws / "tracking" / "shortlist.json"
     if shortlist_path.exists():
         sl = json.loads(shortlist_path.read_text(encoding="utf-8"))
         for p in sl.get("programs", []):

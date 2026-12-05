@@ -9,7 +9,7 @@ Use this playbook during `/supervisor <program>`.
 
 ## 1. Verified Faculty & Lab Discovery
 - Only verify faculty profiles, lab pages, and open PhD/RA postings from Tier 1 official university domains via `tools/fetch_page.py` + `tools/posting_guard.py`.
-- Cache verified department/lab findings in `workspace/institution_research/<institution-slug>.json` with `verified_date` (30-day TTL).
+- Cache verified department/lab findings in `workspace/tracking/institution_research/<institution-slug>.json` with `verified_date` (30-day TTL).
 - Never guess or invent paper titles, venues, years, or co-authors—only cite publications directly verified on the PI's official lab page, Google Scholar/ORCID/DBLP link referenced by their university page, or Semantic Scholar/arXiv official pages.
 
 ## 2. Fit Scoring & Selection (Top 3–5 PIs)

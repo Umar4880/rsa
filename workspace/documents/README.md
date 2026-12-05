@@ -35,6 +35,7 @@ workspace/documents/
 - `.pdf` — must contain a selectable text layer; run OCR on scanned image-only PDFs first
 - `.docx` — paragraphs and grade tables are both extracted
 - `.txt` and `.md`
+- `.png`, `.jpg`, `.jpeg`, `.webp` — **only** for your portrait photo in `cv/` (`photo_` / `headshot_`, used in `europass` CVs; must be an upper-area portrait on a **white or transparent background** with **clear face visible**)
 
 ---
 
@@ -55,18 +56,19 @@ Use lowercase **`snake_case`** ASCII filenames starting with a clear document-ty
 
 ### Prefix → Subfolder Reference
 
-| Prefix                                            | Subfolder       | Documents it covers                                                  |
-| ------------------------------------------------- | --------------- | -------------------------------------------------------------------- |
-| `ielts_`, `toefl_`, `duolingo_`, `cambridge_`     | `language/`     | Language proficiency score reports                                   |
-| `gre_`, `gmat_`, `sat_`, `score_`                 | `language/`     | Standardised test score reports                                      |
-| `sop_`, `lom_`, `ps_`                             | `letters/`      | Your own existing Statement of Purpose / Letter of Motivation drafts |
-| `lor_`                                            | `letters/`      | Existing open reference / recommendation letters you already hold    |
-| `cv_`, `resume_`                                  | `cv/`           | Existing CV or LinkedIn PDF export                                   |
-| `transcript_`, `marksheet_`, `dmc_`               | `diplomas/`     | Semester or annual grade transcripts                                 |
-| `diploma_`, `degree_`, `matric_`, `hssc_`, `ssc_` | `diplomas/`     | School or university degree certificates                             |
-| `award_`, `honor_`                                | `awards/`       | Scholarships, Dean's lists, university honours                       |
-| `certificate_`                                    | `certificates/` | Course certificates, training, professional certs                    |
-| `project_`, `thesis_`, `preprint_`                | `projects/`     | Project reports, thesis abstracts, preprints                         |
+| Prefix                                                      | Subfolder         | Documents it covers                                                    |
+| ----------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------- |
+| `ielts_`, `toefl_`, `duolingo_`, `cambridge_`       | `language/`     | Language proficiency score reports                                     |
+| `gre_`, `gmat_`, `sat_`, `score_`                   | `language/`     | Standardised test score reports                                        |
+| `sop_`, `lom_`, `ps_`                                 | `letters/`      | Your own existing Statement of Purpose / Letter of Motivation drafts   |
+| `lor_`                                                    | `letters/`      | Existing open reference / recommendation letters you already hold      |
+| `cv_`, `resume_`                                        | `cv/`           | Existing CV or LinkedIn PDF export                                     |
+| `photo_`, `headshot_`                                   | `cv/`           | Upper-area portrait for Europass CV (white/transparent BG, clear face) |
+| `transcript_`, `marksheet_`, `dmc_`                   | `diplomas/`     | Semester or annual grade transcripts                                   |
+| `diploma_`, `degree_`, `matric_`, `hssc_`, `ssc_` | `diplomas/`     | School or university degree certificates                               |
+| `award_`, `honor_`                                      | `awards/`       | Scholarships, Dean's lists, university honours                         |
+| `certificate_`                                            | `certificates/` | Course certificates, training, professional certs                      |
+| `project_`, `thesis_`, `preprint_`                    | `projects/`     | Project reports, thesis abstracts, preprints                           |
 
 ---
 

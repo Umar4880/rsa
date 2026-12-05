@@ -9,7 +9,7 @@ Follow `skills/essay-crafter/SKILL.md`.
 
 ## Steps
 1. **Determine Required Essays:**
-   - Read `workspace/programs/<program-slug>/overview.md`, `evaluation.md`, `supervisors.md` (if `research_phd`), `workspace/student_profile.yaml`, and `workspace/master_cv.md`.
+   - Read `workspace/programs/<program-slug>/overview.md`, `evaluation.md`, `supervisors.md` (if `research_phd`), `workspace/profile/student_profile.yaml`, and `workspace/profile/master_cv.md`.
    - Identify which documents are required: `sop.md` (Statement of Purpose), `lom.md` (Letter of Motivation), and/or `study_plan.md` (Mobility / Research Study Plan) along with exact word/page limits.
 2. **Pass 1 — Drafter:**
    - Draft each required essay in authentic first-person prose grounded strictly in verified achievements, metrics, coursework, and official program tracks/PIs.
