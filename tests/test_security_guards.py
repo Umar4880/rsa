@@ -44,10 +44,10 @@ def test_settings_json_enforces_secret_upload_denies_and_ask_gates():
         "Bash(nc *)",
         "Edit(workspace/documents/**)",
         "Write(workspace/documents/**)",
-        "Edit(workspace/shortlist.md)",
-        "Write(workspace/shortlist.md)",
-        "Edit(workspace/tracker.csv)",
-        "Write(workspace/tracker.csv)",
+        "Edit(workspace/tracking/shortlist.md)",
+        "Write(workspace/tracking/shortlist.md)",
+        "Edit(workspace/tracking/tracker.csv)",
+        "Write(workspace/tracking/tracker.csv)",
     ):
         assert required_deny in deny, f"Missing deny rule: {required_deny}"
 

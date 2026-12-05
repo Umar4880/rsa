@@ -38,7 +38,7 @@ A deterministic research-scholarship and graduate-admissions workspace. Extract 
 </p>
 
 > [!NOTE]
-> **Zero-Fabrication & Read-Only Input Contract:** RSA never invents grades, dates, publications, test scores, or PI citations. Every claim in your CV, SOP/LOM, LOR brief, and outreach email traces to `workspace/student_profile.yaml`, `workspace/master_cv.md`, immutable files in `workspace/documents/`, or verified Tier-1 official calls.
+> **Zero-Fabrication & Read-Only Input Contract:** RSA never invents grades, dates, publications, test scores, or PI citations. Every claim in your CV, SOP/LOM, LOR brief, and outreach email traces to `workspace/profile/student_profile.yaml`, `workspace/profile/master_cv.md`, immutable files in `workspace/documents/`, or verified Tier-1 official calls.
 
 ---
 
@@ -51,7 +51,7 @@ RSA guides applicants through the complete lifecycle of **Erasmus Mundus Joint M
 </p>
 
 - **Pure-Python Single Runtime (`uv`):** Uses bundled `typst` and `pymupdf` (`fitz`) wheels—no Poppler binaries or LaTeX installation required for default PDF compilation and bounding-box layout audits.
-- **Dual-Deadline & Track-Aware State:** Every shortlisted program in `workspace/shortlist.json` tracks both `scholarship_deadline` and `self_funded_deadline`, `degree_track` (`taught_masters` vs. `research_phd`), Tier-1 `source_url`, and `last_verified_date`.
+- **Dual-Deadline & Track-Aware State:** Every shortlisted program in `workspace/tracking/shortlist.json` tracks both `scholarship_deadline` and `self_funded_deadline`, `degree_track` (`taught_masters` vs. `research_phd`), Tier-1 `source_url`, and `last_verified_date`.
 - **Anti-Hallucination & Prompt-Injection Defense:** External web calls flow through `tools/fetch_page.py` (GET-only, SSRF-guarded, RFC 9309 `robots_check.py` per redirect hop, 10 MB cap) and `tools/posting_guard.py` before reaching any agent.
 
 ---
@@ -282,15 +282,19 @@ research-scholarship-agent/
 │   │   ├── awards/                    # Honours, Dean's lists (gitignored)
 │   │   ├── certificates/              # Course & training certificates (gitignored)
 │   │   └── projects/                  # Project reports, thesis (gitignored)
-│   ├── custom_templates/              # User .typ/.tex/.docx overrides (cv/, essay/, lor/)
-│   ├── evaluations/                   # Global profile audit & pivot plans
-│   ├── institution_research/          # Cached university & lab research notes
-│   ├── student_profile.yaml           # AI-generated after /interview
-│   ├── master_cv.md                   # AI-generated master CV repository
-│   ├── shortlist.json                 # AI-managed program tracking & scoring ledger
-│   ├── recommenders.json              # AI-managed referee workload & angle ledger
-│   ├── shortlist.md & tracker.csv     # Auto-generated read-only views (never edit manually)
-│   └── programs/<slug>/               # Per-program artifacts: cv_data.json, sop.md, lor_brief.md, final_exports/
+│   ├── profile/                       # /interview, /evaluate, /pivot outputs
+│   │   ├── student_profile.yaml       # Ground-truth applicant profile
+│   │   ├── master_cv.md               # Master CV repository
+│   │   ├── global-profile-eval.md     # Global readiness audit
+│   │   └── pivot-plan.md              # Contingency & fallback plans
+│   ├── tracking/                      # /explore, /tracker, /lor global state
+│   │   ├── seen_programs.json         # Deduplication & fetch-health ledger
+│   │   ├── shortlist.json             # Program tracking & scoring ledger
+│   │   ├── recommenders.json          # Referee workload & angle ledger
+│   │   ├── shortlist.md & tracker.csv # Auto-generated read-only views (never edit manually)
+│   │   └── institution_research/      # Cached university & lab research notes
+│   ├── programs/<slug>/               # Per-program artifacts: overview.md, cv_data.json, sop.md, lor_brief.md, final_exports/
+│   └── custom_templates/              # User .typ/.tex/.docx overrides (cv/, essay/, lor/)
 ├── AGENTS.md                          # Canonical master instructions & tool contracts
 ├── CLAUDE.md                          # Thin @AGENTS.md import
 ├── SETUP.md                           # Detailed installation & onboarding guide

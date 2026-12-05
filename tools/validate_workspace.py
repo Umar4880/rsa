@@ -162,9 +162,9 @@ def validate_workspace(
     errors: list[str] = []
 
     candidates: list[tuple[Path, str]] = [
-        (workspace_dir / "student_profile.yaml", "student_profile"),
-        (workspace_dir / "shortlist.json", "shortlist"),
-        (workspace_dir / "recommenders.json", "recommenders"),
+        (workspace_dir / "profile" / "student_profile.yaml", "student_profile"),
+        (workspace_dir / "tracking" / "shortlist.json", "shortlist"),
+        (workspace_dir / "tracking" / "recommenders.json", "recommenders"),
     ]
     programs_dir = workspace_dir / "programs"
     if programs_dir.is_dir():

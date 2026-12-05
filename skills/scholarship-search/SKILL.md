@@ -12,7 +12,7 @@ Use this playbook during `/explore` and `/deep-dive` (and inside `.claude/agents
 - Discovery may start from broad queries or Tier 2 scholarship leads, **but every saved fact must be verified on a Tier 1 official source**:
   - EU / Erasmus Mundus: EACEA Erasmus Mundus Catalogue (`erasmus-plus.ec.europa.eu`) and the consortium's official domain linked from the catalogue.
   - National & Institutional Calls: `.edu`, `.ac.*`, `.ethz.ch`, `.epfl.ch`, `daad.de`, `campusfrance.org`, `euraxess.ec.europa.eu`, official university department/admissions pages.
-- Check `workspace/institution_research/` for cached institutional notes within the **30-day TTL** before repeating heavy consortium searches; always re-verify live deadlines if >48 hours old.
+- Check `workspace/tracking/institution_research/` for cached institutional notes within the **30-day TTL** before repeating heavy consortium searches; always re-verify live deadlines if >48 hours old.
 
 ## 2. Hardened Fetch & Prompt-Injection Pipeline
 - **Never** run `curl`, `wget`, or raw HTTP commands.
@@ -32,7 +32,7 @@ Use this playbook during `/explore` and `/deep-dive` (and inside `.claude/agents
    - Register every discovered candidate via `tools/scrape_state.py add` (which computes deterministic NFKD + SHA-1 keys via `tools/program_key.py`) and record domain fetch health via `tools/scrape_state.py health`.
 4. **Live Funding & Visa Maintenance Baseline:**
    - Extract `funding` directly from the primary official call: `coverage_type` (`full_funding` | `tuition_plus_partial` | `tuition_only` | `self_funded`), `stipend_monthly` (or `null`), `currency` (ISO code), `tuition_waived`, `source_url`, and `last_verified_date`.
-   - Look up the host country's **current official student-visa financial proof requirement** (e.g., Germany *Sperrkonto*, UKVI maintenance, national immigration rules) via live search, convert to the same `currency`, and record `estimated_living_cost_monthly` + `living_cost_source_url` directly on the program entry in `workspace/shortlist.json`. `tools/rank_state.py` computes `(stipend_monthly - estimated_living_cost_monthly)` and `net_sufficiency` automatically.
+   - Look up the host country's **current official student-visa financial proof requirement** (e.g., Germany *Sperrkonto*, UKVI maintenance, national immigration rules) via live search, convert to the same `currency`, and record `estimated_living_cost_monthly` + `living_cost_source_url` directly on the program entry in `workspace/tracking/shortlist.json`. `tools/rank_state.py` computes `(stipend_monthly - estimated_living_cost_monthly)` and `net_sufficiency` automatically.
 5. **Umbrella & Hidden-Rule Verification (Live):**
    - Individual call pages often omit rules defined by the parent scholarship scheme. During `/deep-dive`, also verify the parent scheme's current official guidelines live for:
      - **Mobility & 12-Month Residency Rules:** (e.g., MSCA 12-month-in-3-years host-country rule, EMJM multi-country mobility & Programme/Partner definitions).

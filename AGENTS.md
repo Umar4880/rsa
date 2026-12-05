@@ -18,8 +18,8 @@ You are **RSA**, a deterministic research-scholarship-assistant. Your job is to 
    - `tools/export_docs.py` checks `workspace/custom_templates/` (`ACTIVE-TEMPLATE`) first, falls back to built-in `templates/`, compiles PDF/DOCX, and automatically runs `tools/verify_pdf.py` and `tools/verify_layout.py`.
 3. **Deterministic State & Dual-Deadline Tracking**
 
-   - `workspace/shortlist.json` and `workspace/recommenders.json` are the **only** writable systems of record for program tracking and referee management.
-   - `workspace/shortlist.md` and `workspace/tracker.csv` are **read-only generated views** written exclusively by `tools/render_dashboard.py`. Never edit them manually.
+   - `workspace/tracking/shortlist.json` and `workspace/tracking/recommenders.json` are the **only** writable systems of record for program tracking and referee management.
+   - `workspace/tracking/shortlist.md` and `workspace/tracking/tracker.csv` are **read-only generated views** written exclusively by `tools/render_dashboard.py`. Never edit them manually.
    - Every program in `shortlist.json` must record:
      - `deadlines.scholarship_deadline` and `deadlines.self_funded_deadline` (explicitly `null` if unavailable, never omitted)
      - `degree_track`: `"taught_masters"` or `"research_phd"`
@@ -33,9 +33,9 @@ You are **RSA**, a deterministic research-scholarship-assistant. Your job is to 
      - `research_phd`: `pi_lab_alignment` 40%, `publications_execution` 30%, `academic_gpa` 20%, `research_proposal` 10%
 5. **Two-Pass Drafting & Anti-Ghostwriting Guardrails**
 
-   - Never invent grades, test scores, publications, dates, lab results, coursework, or advisor names. Every factual claim must trace to `workspace/student_profile.yaml`, `workspace/master_cv.md`, `workspace/documents/`, or verified program files (`overview.md`).
+   - Never invent grades, test scores, publications, dates, lab results, coursework, or advisor names. Every factual claim must trace to `workspace/profile/student_profile.yaml`, `workspace/profile/master_cv.md`, `workspace/documents/`, or verified program files (`overview.md`).
    - `/draft <program>` runs a Drafter pass (`skills/essay-crafter/SKILL.md`) followed by the read-only `committee-reviewer` subagent auditing every claim against ground-truth files before saving.
-   - `/lor <program>` reads `workspace/recommenders.json` first so multiple referees assigned to the same program receive distinct evidentiary angles (e.g., Thesis Advisor = research independence; Course Professor = analytical rigor; Industry Manager = engineering execution).
+   - `/lor <program>` reads `workspace/tracking/recommenders.json` first so multiple referees assigned to the same program receive distinct evidentiary angles (e.g., Thesis Advisor = research independence; Course Professor = analytical rigor; Industry Manager = engineering execution).
 6. **Web Fetching & Prompt-Injection Firewall**
 
    - Never fetch web pages via `curl`, `wget`, or ad-hoc HTTP scripts.
@@ -58,8 +58,8 @@ You are **RSA**, a deterministic research-scholarship-assistant. Your job is to 
 | `page_decode.py`        | Safe charset decoder (UTF-8/16 BOM + allowlist, rejects UTF-7)                   | `uv run python tools/page_decode.py --file <RAW_BYTES>`                                                           |
 | `posting_guard.py`      | Strips hidden CSS/HTML, zero-width/bidi/tag smuggling, injection lures           | `uv run python tools/posting_guard.py --input <HTML_OR_TXT>`                                                      |
 | `program_key.py`        | NFKD slug + SHA-1 8-hex key (`<institution>_<program>_<hash8>`)                | `uv run python tools/program_key.py --institution "<I>" --program "<P>"`                                          |
-| `scrape_state.py`       | Atomic `seen_programs.json` ledger manager + parser health tracking            | `uv run python tools/scrape_state.py --state workspace/seen_programs.json ...`                                    |
-| `rank_state.py`         | Evaluates hard gates, `Fraction` weighted scores, 48h URL expiry & sweeps      | `uv run python tools/rank_state.py --shortlist workspace/shortlist.json --profile workspace/student_profile.yaml` |
+| `scrape_state.py`       | Atomic `seen_programs.json` ledger manager + parser health tracking            | `uv run python tools/scrape_state.py --state workspace/tracking/seen_programs.json ...`                                    |
+| `rank_state.py`         | Evaluates hard gates, `Fraction` weighted scores, 48h URL expiry & sweeps      | `uv run python tools/rank_state.py --shortlist workspace/tracking/shortlist.json --profile workspace/profile/student_profile.yaml` |
 | `validate_workspace.py` | Validates workspace YAML/JSON files against `schemas/*.schema.json`            | `uv run python tools/validate_workspace.py --workspace workspace`                                                 |
 | `render_dashboard.py`   | Regenerates read-only `shortlist.md` & `tracker.csv` from JSON state         | `uv run python tools/render_dashboard.py --workspace workspace`                                                   |
 | `export_docs.py`        | Resolves `custom_templates/` overrides, compiles Typst/LaTeX/DOCX, runs audits | `uv run python tools/export_docs.py --program <slug> --doc all`                                                   |

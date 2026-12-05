@@ -38,9 +38,11 @@
       "properties": {
         "full_name": { "type": "string", "minLength": 1 },
         "headline": { "type": "string" },
+        "photo_path": { "type": ["string", "null"] },
         "email": { "type": "string", "minLength": 3 },
         "phone": { "type": "string" },
         "location": { "type": "string" },
+        "address": { "type": "string" },
         "nationality": { "type": "string" },
         "linkedin": { "type": "string" },
         "github": { "type": "string" },
@@ -181,7 +183,13 @@
         "required": ["language", "cefr_level"],
         "properties": {
           "language": { "type": "string", "minLength": 1 },
+          "mother_tongue": { "type": "boolean" },
           "cefr_level": { "type": "string", "minLength": 2 },
+          "listening": { "type": "string" },
+          "reading": { "type": "string" },
+          "spoken_production": { "type": "string" },
+          "spoken_interaction": { "type": "string" },
+          "writing": { "type": "string" },
           "certificate": { "type": "string" },
           "score": { "type": "string" }
         }

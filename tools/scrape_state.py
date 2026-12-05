@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--state",
         type=Path,
-        default=Path("workspace/seen_programs.json"),
+        default=Path("workspace/tracking/seen_programs.json"),
         help="Path to seen_programs.json.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)

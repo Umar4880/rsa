@@ -118,7 +118,9 @@ def test_end_to_end_erasmus_mundus_ediss_dry_run(tmp_path: Path):
         },
         "last_updated": "2026-11-30",
     }
-    (ws / "student_profile.yaml").write_text(yaml.safe_dump(profile, sort_keys=False), encoding="utf-8")
+    (ws / "profile").mkdir(parents=True, exist_ok=True)
+    (ws / "tracking").mkdir(parents=True, exist_ok=True)
+    (ws / "profile" / "student_profile.yaml").write_text(yaml.safe_dump(profile, sort_keys=False), encoding="utf-8")
 
     # Step 2: Simulated hardened fetch + prompt-injection guard (/explore & /deep-dive)
     official_html = (
@@ -148,7 +150,7 @@ def test_end_to_end_erasmus_mundus_ediss_dry_run(tmp_path: Path):
     prog_key = make_program_key(inst, prog_name)
     prog_slug = make_program_slug(inst, prog_name)
 
-    seen_path = ws / "seen_programs.json"
+    seen_path = ws / "tracking" / "seen_programs.json"
     seen_state = load_state(seen_path)
     is_new, reg_key, _ = register_candidate(
         seen_state, inst, prog_name, "https://master-ediss.eu/", http_status=200, content_text=guarded.clean_text
@@ -230,7 +232,7 @@ def test_end_to_end_erasmus_mundus_ediss_dry_run(tmp_path: Path):
     assert out_prog["funding"]["net_monthly_surplus"] == 250.0
     assert out_prog["funding"]["net_sufficiency"] == "surplus"
     assert out_prog["priority_tier"] == "tier_3_safety"
-    (ws / "shortlist.json").write_text(json.dumps(ranked["shortlist"], indent=2), encoding="utf-8")
+    (ws / "tracking" / "shortlist.json").write_text(json.dumps(ranked["shortlist"], indent=2), encoding="utf-8")
 
     recommenders = {
         "schema_version": "1.0",
@@ -276,7 +278,7 @@ def test_end_to_end_erasmus_mundus_ediss_dry_run(tmp_path: Path):
             },
         ],
     }
-    (ws / "recommenders.json").write_text(json.dumps(recommenders, indent=2), encoding="utf-8")
+    (ws / "tracking" / "recommenders.json").write_text(json.dumps(recommenders, indent=2), encoding="utf-8")
 
     # Step 5: Draft CV JSON, LOM, Study Plan, and LOR Brief (/cv, /draft, /lor)
     cv_data = {
@@ -350,8 +352,8 @@ def test_end_to_end_erasmus_mundus_ediss_dry_run(tmp_path: Path):
     dash = render_dashboard(ws)
     assert dash["programs_rendered"] == 1
     assert dash["recommenders_rendered"] == 2
-    assert "1771/20" in (ws / "shortlist.md").read_text(encoding="utf-8")
-    assert "2027-01-15" in (ws / "tracker.csv").read_text(encoding="utf-8")
+    assert "1771/20" in (ws / "tracking" / "shortlist.md").read_text(encoding="utf-8")
+    assert "2027-01-15" in (ws / "tracking" / "tracker.csv").read_text(encoding="utf-8")
 
     exp = export_program_docs(prog_slug, doc="all", workspace_dir=ws)
     assert exp["exported_count"] == 4  # cv, lom, study_plan, lor

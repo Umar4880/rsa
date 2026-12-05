@@ -9,9 +9,9 @@ Follow `skills/academic-outreach/SKILL.md`.
 
 ## Steps
 1. **Load Student Research Profile:**
-   - Read `workspace/student_profile.yaml`, `workspace/master_cv.md`, and `workspace/programs/<program-slug>/overview.md`.
+   - Read `workspace/profile/student_profile.yaml`, `workspace/profile/master_cv.md`, and `workspace/programs/<program-slug>/overview.md`.
 2. **Verify Faculty & Recent Papers (Tier 1 Only):**
-   - Check `workspace/institution_research/` for cached department/lab records (<30 days old).
+   - Check `workspace/tracking/institution_research/` for cached department/lab records (<30 days old).
    - Otherwise, fetch official university department/lab pages via `tools/fetch_page.py` + `tools/posting_guard.py` (or delegate to `program-fetcher`). Never fabricate paper titles, venues, or grants.
 3. **Rank 3–5 Best-Fit PIs & Draft Emails:**
    - Score overlap by active hiring signals, methodological match, and research stack.
@@ -20,5 +20,5 @@ Follow `skills/academic-outreach/SKILL.md`.
      - Tailored 150–220 word cold-email draft per PI referencing a specific verified paper/project and attaching tailored CV only.
      - 10–14 day polite follow-up template per PI.
 4. **Cache & Link:**
-   - Save department/lab facts to `workspace/institution_research/<institution-slug>.json` with `verified_date`.
+   - Save department/lab facts to `workspace/tracking/institution_research/<institution-slug>.json` with `verified_date`.
    - Note that `/draft <program-slug>` and `/evaluate <program-slug>` can now cite these verified labs/PIs.

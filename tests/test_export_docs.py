@@ -181,3 +181,49 @@ def test_custom_template_resolution_and_traversal_guard(tmp_path: Path):
     (ct / "ACTIVE-TEMPLATE").write_text("cv: ../../AGENTS.md\n", encoding="utf-8")
     with pytest.raises(ValueError, match="escapes"):
         resolve_template("cv", style="europass", workspace_dir=ws)
+
+
+def test_europass_export_with_portrait_photo_and_cefr_grid(tmp_path: Path):
+    ws = tmp_path / "workspace"
+    slug = "erasmus-mundus-ediss"
+    prog_dir = ws / "programs" / slug
+    cv_docs = ws / "documents" / "cv"
+    prog_dir.mkdir(parents=True)
+    cv_docs.mkdir(parents=True)
+
+    # Create a small valid white-background PNG portrait via PyMuPDF Pixmap
+    photo_file = cv_docs / "photo_amina_noor.png"
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 120, 120), False)
+    pix.clear_with(255)
+    pix.save(str(photo_file))
+
+    cv_data = _sample_cv_data(slug=slug, style="europass")
+    cv_data["personal"]["photo_path"] = str(photo_file)
+    cv_data["languages"] = [
+        {"language": "Urdu", "mother_tongue": True, "cefr_level": "C2"},
+        {
+            "language": "English",
+            "mother_tongue": False,
+            "cefr_level": "C1",
+            "listening": "C1",
+            "reading": "C1",
+            "spoken_production": "B2",
+            "spoken_interaction": "B2",
+            "writing": "C1",
+            "certificate": "IELTS",
+            "score": "7.5",
+        },
+    ]
+    (prog_dir / "cv_data.json").write_text(json.dumps(cv_data, indent=2), encoding="utf-8")
+
+    report = export_program_docs(slug, doc="cv", workspace_dir=ws)
+    assert report["exported_count"] == 1
+    res = report["results"][0]
+    assert res["passed"] is True, f"Europass portrait export failed audits: {res}"
+    pdf_path = Path(res["output"])
+    with pymupdf.open(pdf_path) as pdf:
+        assert 1 <= pdf.page_count <= 2
+        text = "\n".join(page.get_text("text") for page in pdf)
+        assert "europass" in text.lower()
+        assert "Mother tongue(s):" in text
+        assert "UNDERSTANDING" in text

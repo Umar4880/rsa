@@ -1,6 +1,6 @@
 ---
 name: lor-crafter
-description: Rules for third-person Letters of Recommendation (LOR), referee brag sheets, and multi-referee evidentiary differentiation synchronized with workspace/recommenders.json.
+description: Rules for third-person Letters of Recommendation (LOR), referee brag sheets, and multi-referee evidentiary differentiation synchronized with workspace/tracking/recommenders.json.
 ---
 
 # LOR Crafter & Referee Coordination Playbook
@@ -8,7 +8,7 @@ description: Rules for third-person Letters of Recommendation (LOR), referee bra
 Use this playbook during `/lor <program>`.
 
 ## 1. Global Ledger Sync First (`recommenders.json`)
-- Always read `workspace/recommenders.json` before drafting any LOR brief or letter.
+- Always read `workspace/tracking/recommenders.json` before drafting any LOR brief or letter.
 - Enforce each referee's `max_load_limit` (default 5 active programs). Warn if a professor is overloaded and propose redistributing across backup referees.
 - Record every assignment's `upload_deadline`, `submission_method` (`portal_link | email_upload | student_upload`), `angle_for_program`, and `status`.
 
@@ -24,4 +24,4 @@ When a program requires 2 or 3 letters, **never repeat the same bullet points ac
 - Separate `workspace/programs/<slug>/lor_brief.md` into:
   1. **Referee Summary & Brag Sheet** (bulleted reminders of dates, courses/projects supervised, grades, and program deadlines).
   2. **Optional Draft Letter Body** (clearly formatted with metadata fields `Recommender Name`, `Recommender Title`, `Institution`, `Applicant Name`, `Program Name`, `Salutation`, `Closing` so `tools/export_docs.py` can populate `templates/lor/institutional_lor.docx` cleanly if the referee requests a draft).
-- Validate `workspace/recommenders.json` via `tools/validate_workspace.py` and refresh `tools/render_dashboard.py`.
+- Validate `workspace/tracking/recommenders.json` via `tools/validate_workspace.py` and refresh `tools/render_dashboard.py`.

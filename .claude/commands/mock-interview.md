@@ -7,7 +7,7 @@ argument-hint: "<program>"
 
 ## Steps
 1. **Load Full Program Context:**
-   - Read `workspace/programs/<program-slug>/overview.md`, `evaluation.md`, `sop.md` / `lom.md` / `study_plan.md`, `supervisors.md` (if present), `cv_data.json`, and `workspace/master_cv.md`.
+   - Read `workspace/programs/<program-slug>/overview.md`, `evaluation.md`, `sop.md` / `lom.md` / `study_plan.md`, `supervisors.md` (if present), `cv_data.json`, and `workspace/profile/master_cv.md`.
 2. **Generate Panel Question Set (`interview_prep.md`):**
    - Write `workspace/programs/<program-slug>/interview_prep.md` covering 4 structured rounds:
      1. **Motivation & Consortium Mobility (EMJM) / Lab Fit (PhD):** Why this consortium/PI, semester transitions, and post-degree trajectory.

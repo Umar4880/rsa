@@ -9,9 +9,10 @@ Follow `skills/cv-builder/SKILL.md`.
 
 ## Steps
 1. **Load Ground Truth & Program Requirements:**
-   - Read `workspace/student_profile.yaml`, `workspace/master_cv.md`, and `workspace/programs/<program-slug>/overview.md` (and `supervisors.md` if present).
+   - Read `workspace/profile/student_profile.yaml`, `workspace/profile/master_cv.md`, and `workspace/programs/<program-slug>/overview.md` (and `supervisors.md` if present).
 2. **Select Style & Page Cap:**
    - Choose `europass` (default for EMJM), `academic_research` (default for PhDs/research MSc), or `tabular` (default for DACH/DAAD) per official program guidance.
+   - If `style == "europass"`, check `workspace/documents/cv/` for `photo_*` / `headshot_*` and set `personal.photo_path`. Require a **white- or transparent-background upper-area portrait photo with clear face visible** (if missing, notify the student to add it before `/export`).
 3. **Write Structured Data + Preview Only:**
    - Never write `.typ`, `.tex`, or `.docx` markup.
    - Generate `workspace/programs/<program-slug>/cv_data.json` strictly conforming to `schemas/cv_data.schema.json`, using ASCII `-` for all date ranges (`YYYY-MM - YYYY-MM`).
